@@ -9,9 +9,13 @@ publisher. Do not edit that directory manually: the next release replaces it.
 `science_adventure/release.json` identifies the source commit and SHA-256 of
 each generated file. Only compiled public assets belong here.
 
-The Pages workflow deploys the repository root on pushes to `main` and manual
-dispatch. `CNAME` registers `games.jfunk42.com`; DNS points that hostname to
-`jfunk42.github.io`. Keep HTTPS enabled in Pages settings.
+Pages serves the repository root. The supplied Pages workflow deploys on pushes
+to `main` and manual dispatch once workflow-file authorization is available and
+the Pages source is switched to Actions. Initial hosting can use Pages' built-in
+`main` / root branch deployment without that authorization.
+
+`CNAME` registers `games.jfunk42.com`; DNS must point that hostname to
+`jfunk42.github.io`. Enable HTTPS in Pages settings once its certificate is ready.
 
 Game publishing setup, verification, retries and rollback are documented in
 the source repository's `DEPLOYMENT.md`. Saves on this hostname do not synchronize
